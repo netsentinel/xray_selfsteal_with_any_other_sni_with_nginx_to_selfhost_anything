@@ -1,0 +1,97 @@
+{
+  "dns": { "servers": [ "208.67.222.222", "9.9.9.9", "8.8.8.8", "1.1.1.1" ] },
+  "routing": {
+    "domainStrategy": "IPOnDemand",
+    "rules": [
+      {
+        "inboundTag": [ "selfsteal", "reality-chat.qwen.ai", "reality-chat.deepseek.com", "reality-my.xorek.cloud", "reality-iamtimcorey.com", "reality-lichess.org", "reality-download.fedoraproject.org" ],
+        "outboundTag": "block",
+        "protocol": [ "bittorrent" ]
+      },
+      {
+        "inboundTag": [ "selfsteal", "reality-chat.qwen.ai", "reality-chat.deepseek.com", "reality-my.xorek.cloud", "reality-iamtimcorey.com", "reality-lichess.org", "reality-download.fedoraproject.org" ],
+        "outboundTag": "block",
+        "domain": [ "geosite:category-ads-all" ]
+      },
+      {
+        "inboundTag": [ "selfsteal", "reality-chat.qwen.ai", "reality-chat.deepseek.com", "reality-my.xorek.cloud", "reality-iamtimcorey.com", "reality-lichess.org", "reality-download.fedoraproject.org" ],
+        "outboundTag": "block",
+        "domain": [ "geosite:VK", "geosite:YANDEX", "geosite:MAILRU", "regexp:.*\\.(ru|рф|by|kz|ir|cn)$" ]
+      },
+      {
+        "inboundTag": [ "selfsteal", "reality-chat.qwen.ai", "reality-chat.deepseek.com", "reality-my.xorek.cloud", "reality-iamtimcorey.com", "reality-lichess.org", "reality-download.fedoraproject.org" ],
+        "outboundTag": "block",
+        "ip": [ "geoip:ru", "geoip:by", "geoip:kz", "geoip:ir", "geoip:cn" ]
+      },
+      {
+        "inboundTag": [ "selfsteal", "reality-chat.qwen.ai", "reality-chat.deepseek.com", "reality-my.xorek.cloud", "reality-iamtimcorey.com", "reality-lichess.org", "reality-download.fedoraproject.org" ],
+        "outboundTag": "direct"
+      }
+    ]
+  },
+  "outbounds": [
+    { "tag": "direct", "protocol": "freedom", "settings": { "domainStrategy": "UseIP" } },
+    { "tag": "block", "protocol": "blackhole" }
+  ],
+  "inbounds": [
+    // xray x25519
+    // Private key: cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE
+    // Public key: 3L7mhmQDgrGxL66Hnoclafw23GXw9noj7wSRwoZYal8
+    {
+      "tag": "selfsteal", "listen": "0.0.0.0", "port": 6100, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "nginx:443", "serverNames": [ "123.123.123.123.nip.io", "" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    },
+    {
+      "tag": "reality-chat.qwen.ai", "listen": "0.0.0.0", "port": 6101, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "chat.qwen.ai:443", "serverNames": [ "chat.qwen.ai" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    },
+    {
+      "tag": "reality-chat.deepseek.com", "listen": "0.0.0.0", "port": 6102, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "chat.deepseek.com:443", "serverNames": [ "chat.deepseek.com" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    },
+    {
+      "tag": "reality-my.xorek.cloud", "listen": "0.0.0.0", "port": 6103, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "my.xorek.cloud:443", "serverNames": [ "my.xorek.cloud" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    },
+    {
+      "tag": "reality-iamtimcorey.com", "listen": "0.0.0.0", "port": 6104, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "iamtimcorey.com:443", "serverNames": [ "iamtimcorey.com" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    },
+    {
+      "tag": "reality-lichess.org", "listen": "0.0.0.0", "port": 6105, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "lichess.org:443", "serverNames": [ "lichess.org" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    },
+    {
+      "tag": "reality-download.fedoraproject.org", "listen": "0.0.0.0", "port": 6106, "protocol": "vless",
+      "settings": { "decryption": "none", "clients": [{ "flow": "xtls-rprx-vision", "id": "0358ea85-e758-4139-bddb-98d05265cf4d" }] },
+      "streamSettings": { "network": "raw", "security": "reality", "realitySettings": {
+        "dest": "download.fedoraproject.org:443", "serverNames": [ "download.fedoraproject.org" ],
+        "shortIds": [ "" ], "privateKey": "cPYRncL2nCQXkQNJhGDOazSmOlba_c3TC7L-GDegFTE" } },
+      "sniffing": { "enabled": true, "routeOnly": true, "destOverride": [ "http", "tls", "quic" ] }
+    }
+  ]
+}
